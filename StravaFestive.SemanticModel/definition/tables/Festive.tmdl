@@ -1,0 +1,386 @@
+table Festive
+	lineageTag: 4eb2f35a-dbcc-4760-8d37-401af93d8e65
+	sourceLineageTag: f9717a27-0a44-4603-91f0-e5e7fba891d8
+
+	measure DaysToGo = EXTERNALMEASURE("DaysToGo", INTEGER, "DirectQuery to AS - Strava_SM")
+		formatString: 0
+		lineageTag: b8481d2e-9b16-4592-89cd-65eef8008aae
+		sourceLineageTag: 2cced65f-2386-443c-bba8-a7924b7ee2e5
+		dataCategory: Uncategorized
+
+	measure Zero = EXTERNALMEASURE("Zero", INTEGER, "DirectQuery to AS - Strava_SM")
+		formatString: 0
+		lineageTag: 569aed8f-0fcc-401b-99d6-d4e32d9adfcf
+		sourceLineageTag: 108c766c-bd95-447b-b6d0-d3518b5f3caa
+		dataCategory: Uncategorized
+
+	measure Nine = EXTERNALMEASURE("Nine", INTEGER, "DirectQuery to AS - Strava_SM")
+		formatString: 0
+		lineageTag: ca80c6f9-cec7-48e0-ad12-d3e653cbbfc4
+		sourceLineageTag: 83281008-0e28-4df9-9cd3-2e0d617ce5eb
+		dataCategory: Uncategorized
+
+	measure FiveHundred = EXTERNALMEASURE("FiveHundred", INTEGER, "DirectQuery to AS - Strava_SM")
+		formatString: 0
+		lineageTag: 9ef9f7e5-5b7c-4e46-b575-4e9ae12f054e
+		sourceLineageTag: 876b30c2-dc36-4849-8f3d-1aaafa6b3837
+		dataCategory: Uncategorized
+
+	measure 'Festive500 Activities' =
+			
+			CALCULATE(
+			    COUNTROWS('fact_strava_activities'),
+			    KEEPFILTERS('dim_date'[is_festive500] = 1)
+			)
+		lineageTag: 871fc883-ea4a-49ce-a201-5ab184898e24
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Festive500 Distance' =
+			
+			CALCULATE(
+			    SUM('fact_strava_activities'[distance]),
+			    KEEPFILTERS('dim_date'[is_festive500]= 1)
+			)
+		lineageTag: 4bc2dcfd-733a-476a-81f6-e8db1a23f16b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Km = EXTERNALMEASURE("Km", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: 6b825754-a6b2-49e1-8b72-e13ed8c7e439
+		sourceLineageTag: 11217117-23f2-4c3e-aba4-dc0618dc77cb
+		dataCategory: Uncategorized
+
+	measure 'Moving Duration' = EXTERNALMEASURE("Moving Duration", STRING, "DirectQuery to AS - Strava_SM")
+		lineageTag: 706e461b-0002-4c45-9acd-12aeb5378ee2
+		sourceLineageTag: 2c5ccabd-cbdb-4067-a15c-365dc6e49cc1
+		dataCategory: Uncategorized
+
+	measure 'Average mph' = EXTERNALMEASURE("Average mph", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: 894dce38-0c9f-4080-a9b6-d6907c94d5dc
+		sourceLineageTag: c8156671-5752-4f67-b4b0-6cd7489fee62
+		dataCategory: Uncategorized
+
+	measure DayIndex1 = EXTERNALMEASURE("DayIndex1", INTEGER, "DirectQuery to AS - Strava_SM")
+		lineageTag: 3bbc8730-5fc1-4271-9efa-cc10ed19d283
+		sourceLineageTag: 4a101ae1-5a6a-4abe-9aee-407946eda205
+		dataCategory: Uncategorized
+
+	measure 'Cumulative Distance' = EXTERNALMEASURE("Cumulative Distance", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: 6d8b23e5-553d-4081-ad0c-5354bc5c2587
+		sourceLineageTag: 949b2d55-05a6-45ab-9251-91f1c30f1521
+		dataCategory: Uncategorized
+
+	measure 'Cumulative Miles' = EXTERNALMEASURE("Cumulative Miles", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: caf4c39f-28fa-4640-a385-0f11ec798eae
+		sourceLineageTag: bdc03968-c89b-42bb-9297-1cca8e26f6ae
+		dataCategory: Uncategorized
+
+	measure 'Cumulative kms' = EXTERNALMEASURE("Cumulative kms", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: 15b2c926-bb97-4226-b5d4-e9960d37e793
+		sourceLineageTag: d782fcca-1cd0-4a9f-bf86-e7326ace660b
+		dataCategory: Uncategorized
+
+	measure OneHundred = 100
+		formatString: 0
+		lineageTag: 54361e94-f2e1-4755-aeff-a98eebfa3ef1
+
+		changedProperty = Name
+
+	measure 'Completion %' = EXTERNALMEASURE("Completion %", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: fb0375e0-d37f-42b3-83a7-32d03adf72d9
+		sourceLineageTag: 3c74ad92-75ff-4042-8931-4982d026f923
+		dataCategory: Uncategorized
+
+	measure 'km to go' = EXTERNALMEASURE("km to go", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: fce791e6-ac48-40ee-8585-2acc2afe1fff
+		sourceLineageTag: 5c7eca35-ec6a-4462-bebf-386671916266
+		dataCategory: Uncategorized
+
+	measure 'Km Per Day Ridden' = EXTERNALMEASURE("Km Per Day Ridden", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: a86c7a10-a3f7-452f-9d86-e78401b86990
+		sourceLineageTag: 096b9b40-e0fa-4d12-b991-9ee4f8cb02e2
+		dataCategory: Uncategorized
+
+	measure 'Km Per Day' = EXTERNALMEASURE("Km Per Day", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: b6c02ee0-6834-4177-928d-60bd7f1ce689
+		sourceLineageTag: e2f95e0b-a209-488d-a99a-9df19beec404
+		dataCategory: Uncategorized
+
+	measure 'Average kmhr' = EXTERNALMEASURE("Average kmhr", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: 2152ec25-e4fa-4fe5-a5b8-08741ee82bfb
+		sourceLineageTag: 570dfcd8-95da-4eeb-9aa8-83a7a355b3f9
+		dataCategory: Uncategorized
+
+	measure 'Hours At Average Speed' = EXTERNALMEASURE("Hours At Average Speed", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: 9c4f52d3-a1bd-4154-b66b-853aee64c921
+		sourceLineageTag: 8503ffbe-4d89-4dff-a89c-ffae932ddecb
+		dataCategory: Uncategorized
+
+	measure 'Moving Duration Hours int' = EXTERNALMEASURE("Moving Duration Hours int", INTEGER, "DirectQuery to AS - Strava_SM")
+		formatString: 0
+		lineageTag: 1c211742-d806-4707-af74-2c428fda891c
+		sourceLineageTag: 8387e9ff-4ade-4766-95f0-82dbf68ef39c
+		dataCategory: Uncategorized
+
+	measure 'Total Rides Count' = ```
+			
+			CALCULATE(
+			    COUNTROWS('fact_strava_activities'),
+			    'fact_strava_activities'[Type] IN {"EBikeRide", "Ride", "VirtualRide"}
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 92af65d3-9d74-4209-bc7f-e28ce29fdfa1
+
+		changedProperty = Name
+
+	measure 'Inside Ride %' =
+			
+			DIVIDE(
+			[Inside Rides Count],
+			[Inside Rides Count] + [Outside Rides Count]
+			) * 100
+		lineageTag: ab645041-f58f-4202-976b-220f6a9fa894
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Inside Rides Count' = ```
+			
+			CALCULATE(
+			    COUNTROWS('fact_strava_activities'),
+			    'fact_strava_activities'[Type] IN {"VirtualRide"}
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 974db65f-d251-46fe-befb-98f6a1e7e89d
+
+		changedProperty = Name
+
+	measure 'Outside Rides Count' = ```
+			
+			CALCULATE(
+			    COUNTROWS('fact_strava_activities'),
+			    'fact_strava_activities'[Type] IN {"EBikeRide", "Ride"}
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 989a2f61-92b1-4d23-9afd-1a87746ecf1c
+
+		changedProperty = Name
+
+	measure 'Outside Ride %' =
+			
+			DIVIDE(
+			[Outside Rides Count],
+			[Inside Rides Count] + [Outside Rides Count]
+			) * 100
+		lineageTag: 3d96cd34-abc4-417f-82b4-e4f34825b702
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Inside Rides Miles' =
+			
+			CALCULATE(
+			    [total_miles],
+			    'fact_strava_activities'[Type] IN {"VirtualRide"}
+			)
+		lineageTag: 7e046c30-830c-4e81-8dfe-14157feaba1d
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Outside Rides Miles' =
+			
+			CALCULATE(
+			    [total_miles],
+			    'fact_strava_activities'[Type] IN {"EBikeRide", "Ride"}
+			)
+		lineageTag: f52156c0-0ce0-437c-9ae1-146e2d954fb2
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Outside Ride Miles %' =
+			
+			DIVIDE(
+			[Outside Rides Miles],
+			[Inside Rides Miles] + [Outside Rides Miles]
+			) * 100
+		lineageTag: f4273d73-4361-43da-a371-653c2329d876
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Inside Ride Miles %' =
+			
+			DIVIDE(
+			[Inside Rides Miles],
+			[Inside Rides Miles] + [Outside Rides Miles]
+			) *100
+		lineageTag: 4356db78-8a65-4cfc-a349-5b034e719b71
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Inside Rides Kms' =
+			
+			CALCULATE(
+			    [total_km],
+			    'fact_strava_activities'[Type] IN {"VirtualRide"}
+			)
+		lineageTag: a13e1403-e173-4791-9190-5bf5c2a24de7
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Outside Rides Kms' =
+			
+			CALCULATE(
+			    [total_km],
+			    'fact_strava_activities'[Type] IN {"EBikeRide", "Ride"}
+			)
+		lineageTag: 75947140-2f9b-4a47-9021-9127650dff07
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Inside Ride Km %' =
+			
+			DIVIDE(
+			[Inside Rides Kms],
+			[Inside Rides Kms] + [Outside Rides Kms]
+			) *100
+		lineageTag: 3fe611b9-05cf-46e1-a820-e273bf182cd4
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Outside Ride Km %' =
+			
+			DIVIDE(
+			[Outside Rides Kms],
+			[Inside Rides Kms] + [Outside Rides Kms]
+			) *100
+		lineageTag: 0e33fe9d-5c16-4204-8409-84c196c61d5f
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '1 Year Ago total_km' = ```
+			
+			CALCULATE(
+			    [total_km],
+			    DATEADD('dim_date'[Date], 1, YEAR),
+			    KEEPFILTERS('dim_date'[is_festive500]= 1)
+			)
+			
+			
+			
+			```
+		formatString: 0
+		lineageTag: 8cb412f6-5030-4cdd-884a-dd99af0d1bb4
+
+		changedProperty = Name
+
+	measure 'Cumulative KMs – N Years Ago' =
+			
+			VAR OffsetYears =
+			    SELECTEDVALUE('Year Offset'[Year Off], 0)
+			
+			-- 1. Capture TODAY’S festive500_day_index from the CURRENT YEAR context
+			VAR CurrentDayIndex =
+			    CALCULATE(
+			        MAX('dim_date'[festive500_day_index]),
+			        ALL('dim_date'),
+			        'dim_date'[Year] = MAX('dim_date'[Year])
+			    )
+			
+			-- If today is not a Festive 500 day, exit
+			VAR _Check =
+			    IF(ISBLANK(CurrentDayIndex), BLANK())
+			
+			-- 2. Determine the target year
+			VAR TargetYear =
+			    MAX('dim_date'[Year]) - OffsetYears
+			
+			-- 3. Return cumulative km for that year up to the SAME day index
+			RETURN
+			CALCULATE(
+			    [total_km],
+			    FILTER(
+			        ALL('dim_date'),
+			        'dim_date'[is_festive500] = 1 &&
+			        'dim_date'[Year] = TargetYear &&
+			        'dim_date'[festive500_day_index] <= CurrentDayIndex
+			    )
+			)
+		lineageTag: f87a4807-f6e3-4031-b0ba-639246fb98a6
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Measure
+		lineageTag: d72c8f0e-eb64-45bf-a130-b05c555c6b2f
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Rolling Total KMs – By Year' = ```
+			
+			VAR ThisYear =
+			    SELECTEDVALUE('dim_date'[Year])
+			
+			VAR CurrentDayIndex =
+			    MAX('dim_date'[festive500_day_index])
+			
+			RETURN
+			CALCULATE(
+			    [total_km],
+			    FILTER(
+			        ALL('dim_date'),
+			        'dim_date'[is_festive500] = 1 &&
+			        'dim_date'[Year] = ThisYear &&
+			        'dim_date'[festive500_day_index] <= CurrentDayIndex
+			    )
+			)
+			
+			```
+		lineageTag: 7f28ae81-c8de-4a1e-bc1d-93a5b899e497
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		dataType: int64
+		formatString: 0
+		lineageTag: 8817dfba-202a-4532-a11e-a5674d809b03
+		sourceLineageTag: 1eca3391-df83-4b13-9c33-72ca763b655c
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Column
+
+		annotation SummarizationSetBy = User
+
+	partition Festive = entity
+		mode: directQuery
+		source
+			entityName: Festive
+			expressionSource: 'DirectQuery to AS - Strava_SM'
+

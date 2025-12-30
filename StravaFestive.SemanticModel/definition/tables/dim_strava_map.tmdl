@@ -1,0 +1,42 @@
+table dim_strava_map
+	lineageTag: ece7277a-0674-41cb-8350-d6749628dd75
+	sourceLineageTag: e59bb7e4-a79d-4be2-b1c5-655f60b01787
+
+	column map_id
+		dataType: string
+		isNullable: false
+		lineageTag: 400664af-c6b6-4d6a-baae-7aa1054b2702
+		sourceLineageTag: f5c7c2df-8bc1-460e-ba78-da37763e451d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: map_id
+
+		annotation SummarizationSetBy = User
+
+	column map_polyline
+		dataType: string
+		lineageTag: 7867f449-5cdb-45a1-a2ff-084190410ffe
+		sourceLineageTag: 5982c797-4b54-4ba7-979a-1d4dfb7d5ce8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: map_polyline
+
+		annotation SummarizationSetBy = User
+
+	column map_state
+		dataType: int64
+		formatString: 0
+		lineageTag: fae5aaa8-ab72-40aa-9eff-358f77aa9615
+		sourceLineageTag: 2d3854ee-fa45-4b63-b06b-1c5aa89e75b9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: map_state
+
+		annotation SummarizationSetBy = User
+
+	partition dim_strava_map = entity
+		mode: directQuery
+		source
+			entityName: dim_strava_map
+			expressionSource: 'DirectQuery to AS - Strava_SM'
+

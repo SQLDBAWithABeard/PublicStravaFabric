@@ -1,0 +1,156 @@
+table gold_strava_weekly_summary
+	lineageTag: 03eb9170-c25e-44ee-ab02-9ae30b93d514
+	sourceLineageTag: b47943f1-9c00-4f39-bb64-e01e47f68896
+
+	column athlete_id
+		dataType: int64
+		formatString: 0
+		lineageTag: cb81b744-9e7c-4173-b54c-cce20823d1d7
+		sourceLineageTag: 79ad1246-f521-4eab-af82-e146bd86d1dc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: athlete_id
+
+		annotation SummarizationSetBy = User
+
+	column athlete_name
+		dataType: string
+		lineageTag: 1af3bea0-ab3c-4b22-b9e5-8e7e5b4ad0d0
+		sourceLineageTag: ae5e171b-91f4-40fa-a8c0-b2d1df441fa1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: athlete_name
+
+		annotation SummarizationSetBy = User
+
+	column sport_type
+		dataType: string
+		lineageTag: c21be783-7b01-44c3-8069-30b6da6dd8e4
+		sourceLineageTag: 4bfeb6df-30f1-48e6-96e1-4f7f7a51fd43
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: sport_type
+
+		annotation SummarizationSetBy = User
+
+	column total_distance
+		dataType: double
+		lineageTag: 3a202c1f-f709-47dd-93ff-e58c60954107
+		sourceLineageTag: 2ebba27c-1a74-4fc2-8cff-4501ea9a78e5
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_distance
+
+		annotation SummarizationSetBy = User
+
+	column total_time
+		dataType: int64
+		formatString: 0
+		lineageTag: eff0dc30-f293-4339-8fd8-a6820491d605
+		sourceLineageTag: 1a67b925-f570-45ff-a74c-74f26b5f1a5c
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_time
+
+		annotation SummarizationSetBy = User
+
+	column avg_speed
+		dataType: double
+		lineageTag: bcacbe57-4c9a-48a5-b439-b67037c2e456
+		sourceLineageTag: 9aac90a9-e6fd-434b-9977-9e401d23ea00
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: avg_speed
+
+		annotation SummarizationSetBy = User
+
+	column avg_hr
+		dataType: double
+		lineageTag: 41f857da-0e8c-48d7-9338-a0d284d34818
+		sourceLineageTag: 503d8145-14eb-400d-bf07-1d56aec3f0d5
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: avg_hr
+
+		annotation SummarizationSetBy = User
+
+	column avg_power
+		dataType: double
+		lineageTag: 6cc7b7e7-7c60-4f91-a90d-47dfd7fae22a
+		sourceLineageTag: d0b35e75-3876-4cc1-b0d4-5d7d2cfe18e3
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: avg_power
+
+		annotation SummarizationSetBy = User
+
+	column indoor_sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f7eb6fa-00b2-47a4-a245-6efac9db8d86
+		sourceLineageTag: 4fcd121b-6d92-4aff-ab14-5a58b133861f
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: indoor_sessions
+
+		annotation SummarizationSetBy = User
+
+	column outdoor_sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: b930cf49-fedc-465a-b899-7bf91810a649
+		sourceLineageTag: bb345f68-77f4-4560-9667-256a18fa5de6
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: outdoor_sessions
+
+		annotation SummarizationSetBy = User
+
+	column date_year
+		dataType: int64
+		formatString: 0
+		lineageTag: fc737213-f301-438c-b615-9caebfa19694
+		sourceLineageTag: 349e6b8b-4421-457a-a4cf-6663ae797d5a
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: date_year
+
+		annotation SummarizationSetBy = User
+
+	column date_week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 83304c25-ea13-4c71-a2e0-f04f135b20d1
+		sourceLineageTag: cec52423-80fa-4e74-ad09-fcad9ec40508
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: date_week_of_year
+
+		annotation SummarizationSetBy = User
+
+	column location_country
+		dataType: string
+		lineageTag: 22fe1625-3f72-41d6-9b35-2f89b430c83a
+		sourceLineageTag: fdfefc92-a405-4b7c-ab9b-8069db533aaa
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: location_country
+
+		annotation SummarizationSetBy = User
+
+	column location_city
+		dataType: string
+		lineageTag: cf60306c-9472-4d3d-a673-6fe8860998d7
+		sourceLineageTag: 7d2446e6-161e-4289-a3da-4f4f729481b1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: location_city
+
+		annotation SummarizationSetBy = User
+
+	partition gold_strava_weekly_summary = entity
+		mode: directQuery
+		source
+			entityName: gold_strava_weekly_summary
+			expressionSource: 'DirectQuery to AS - Strava_SM'
+

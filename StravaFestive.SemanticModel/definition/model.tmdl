@@ -1,0 +1,30 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DirectQuery to AS - Strava_SM"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","TMDLView_Desktop"]
+
+ref table gold_strava_weekly_summary
+ref table gold_strava_monthly_summary
+ref table gold_strava_yearly_summary
+ref table dim_strava_device
+ref table dim_strava_athlete
+ref table dim_strava_map
+ref table dim_strava_gear
+ref table dim_date
+ref table dim_time
+ref table dim_strava_location
+ref table fact_strava_activities
+ref table Festive
+ref table 'Year Offset'
+
+ref cultureInfo en-GB
+

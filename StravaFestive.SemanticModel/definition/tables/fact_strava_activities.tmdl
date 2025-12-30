@@ -1,0 +1,712 @@
+table fact_strava_activities
+	lineageTag: b199e273-e7bb-40bf-a2b2-145932451cfd
+	sourceLineageTag: 49bd2c2b-6b2c-4151-a8de-c13a0cb5f018
+
+	measure total_km = EXTERNALMEASURE("total_km", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: 5c561a5d-1cc6-493c-b23c-db20187df4b0
+		sourceLineageTag: a1085b31-bf34-4d0b-b6a0-73f44be4ea5d
+		dataCategory: Uncategorized
+
+	measure total_miles = EXTERNALMEASURE("total_miles", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: ce53985b-3009-4091-8771-a5f9355d21ba
+		sourceLineageTag: bfd65e0b-edd7-487f-8533-a11ea65994fd
+		dataCategory: Uncategorized
+
+	measure average_speed_km_hr = EXTERNALMEASURE("average_speed_km_hr", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: 4e97a7c5-ed8d-4ab4-839f-e7589f9c09e1
+		sourceLineageTag: b8a626ad-4e8b-40da-839b-d5642f1ed835
+		dataCategory: Uncategorized
+
+	measure average_speed_mi_hr = EXTERNALMEASURE("average_speed_mi_hr", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: 4f7d902e-9676-4df8-be95-75e8c94e095a
+		sourceLineageTag: a4a13adc-9a50-49ba-9811-509f0edb2e52
+		dataCategory: Uncategorized
+
+	measure DurationElapsed = EXTERNALMEASURE("DurationElapsed", STRING, "DirectQuery to AS - Strava_SM")
+		lineageTag: 4f2bb3d7-469a-47c8-8218-0a5f21554827
+		sourceLineageTag: 24385ca9-45d6-40ab-b787-cdd17319c032
+		dataCategory: Uncategorized
+
+	measure DurationMoving = EXTERNALMEASURE("DurationMoving", STRING, "DirectQuery to AS - Strava_SM")
+		lineageTag: 3a3640db-0a32-41a2-9838-8c0d554f5938
+		sourceLineageTag: 3ba806df-85b0-4f76-b771-915d3f3d6d5b
+		dataCategory: Uncategorized
+
+	measure DurationElapsedHrs = EXTERNALMEASURE("DurationElapsedHrs", STRING, "DirectQuery to AS - Strava_SM")
+		lineageTag: f7c204d0-9dc1-43f3-b70d-20c770862a60
+		sourceLineageTag: 378b308e-0951-48f5-a3b1-2bf5e91cb4ab
+		dataCategory: Uncategorized
+
+	measure DurationMovingHrs = EXTERNALMEASURE("DurationMovingHrs", STRING, "DirectQuery to AS - Strava_SM")
+		lineageTag: a3738e45-aa2c-4d5e-a03a-b28a49d83d46
+		sourceLineageTag: 373a295e-062b-4bba-936a-0c314ffc6c06
+		dataCategory: Uncategorized
+
+	measure 1000 = 1000
+		lineageTag: 18b604fa-794e-4142-a2e9-e44cd4b6353e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 1dot6 = 1.609344
+		lineageTag: 3b9725b5-30ac-487f-9cff-a603cdcdf6cf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Daily Distance' = EXTERNALMEASURE("Daily Distance", DOUBLE, "DirectQuery to AS - Strava_SM")
+		lineageTag: d64d9844-6052-4249-8661-0846ff8f28b1
+		sourceLineageTag: a62ed17e-9cd0-40cf-bb50-a6cae86a4c08
+		dataCategory: Uncategorized
+
+	measure 'Ride Location' =
+			
+			SWITCH(
+			    TRUE(),
+			    SELECTEDVALUE('fact_strava_activities'[type]) IN {"EBikeRide", "Ride"}, "Outside",
+			    SELECTEDVALUE('fact_strava_activities'[type]) = "VirtualRide", "Inside",
+			    BLANK()
+			)
+		lineageTag: f9c30c3e-271e-49a2-a5c8-bef2df3db8c4
+
+		changedProperty = Name
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 75f0a7b6-1bbc-4c06-be7e-7b009531a465
+		sourceLineageTag: 7ba0ce70-a4ea-40cc-adb0-f1dc2097a796
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column athlete_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ad71e1f-69ca-40aa-b8ef-8df101cd89c1
+		sourceLineageTag: 2476f083-57ff-4808-83ed-9fa8ac2ba999
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: athlete_id
+
+		annotation SummarizationSetBy = User
+
+	column gear_id
+		dataType: string
+		lineageTag: 18f111a9-7ab4-47a1-aebc-61976e1b5154
+		sourceLineageTag: c10fc05b-223b-47f7-b00e-fdc7b16aa425
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: gear_id
+
+		annotation SummarizationSetBy = User
+
+	column map_id
+		dataType: string
+		lineageTag: 15629269-34b3-41b6-95c7-7939a378ee57
+		sourceLineageTag: 819b6c6d-b79e-4393-9f35-bbd36ac85210
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: map_id
+
+		annotation SummarizationSetBy = User
+
+	column name
+		dataType: string
+		lineageTag: 103f5568-1725-4cd8-8dca-ab96452d0b06
+		sourceLineageTag: dad98ab7-ff60-4007-9202-282b318e2c96
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = User
+
+	column distance
+		dataType: double
+		lineageTag: 1a5f30d3-adbf-4f4f-9cb2-7bc4bcdb1a5b
+		sourceLineageTag: d41cc7b2-0354-4f99-b1dd-2f7025e6955c
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: distance
+
+		annotation SummarizationSetBy = User
+
+	column moving_time
+		dataType: int64
+		formatString: 0
+		lineageTag: c044c03e-ec0c-4415-830c-01bc07e90fe7
+		sourceLineageTag: e64e736a-6941-4ef5-abb6-173dedbe5e0c
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: moving_time
+
+		annotation SummarizationSetBy = User
+
+	column elapsed_time
+		dataType: int64
+		formatString: 0
+		lineageTag: 6aabb835-2714-459d-9e01-028974ee7c5d
+		sourceLineageTag: e0efcb59-8a96-4d34-b4bf-334d54d42624
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: elapsed_time
+
+		annotation SummarizationSetBy = User
+
+	column total_elevation_gain
+		dataType: double
+		lineageTag: ddc759cd-37a4-4523-abab-039011911965
+		sourceLineageTag: 3116441d-1afa-430b-8a60-21efe80eba05
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_elevation_gain
+
+		annotation SummarizationSetBy = User
+
+	column type
+		dataType: string
+		lineageTag: cb850956-419e-4fad-a049-b7ba19a04c31
+		sourceLineageTag: 21b532d0-7ab5-44fe-ac7d-f134f0abe2cf
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = User
+
+	column sport_type
+		dataType: string
+		lineageTag: ca292aa5-ed25-4b3a-b343-4f11d11efb31
+		sourceLineageTag: a063ab40-1493-4a52-b3df-bf9a6c49eb3d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: sport_type
+
+		annotation SummarizationSetBy = User
+
+	column start_date
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 9831b625-af0c-4d8a-8793-55c9054e4101
+		sourceLineageTag: 09bcb900-f7da-4cda-a48d-086587092867
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = User
+
+	column start_date_local
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: ea91a025-783e-4b2e-aebc-598fd989ff83
+		sourceLineageTag: b07a5301-7a40-42e1-8def-2acff86db308
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: start_date_local
+
+		annotation SummarizationSetBy = User
+
+	column timezone
+		dataType: string
+		lineageTag: 4128f695-d027-4b2b-b463-d9e90660c313
+		sourceLineageTag: 06b5e56f-2039-4541-934d-b691fdf1946c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: timezone
+
+		annotation SummarizationSetBy = User
+
+	column utc_offset
+		dataType: double
+		lineageTag: 739e3cb6-8cfe-4bec-b058-a741d16a1bec
+		sourceLineageTag: a41d40ba-4ff6-4e14-be14-b453ee40bbac
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: utc_offset
+
+		annotation SummarizationSetBy = User
+
+	column average_speed
+		dataType: double
+		lineageTag: dcd707b7-cdc9-4aee-98ec-a70c84140032
+		sourceLineageTag: 3ff33e63-57e0-4b9c-bae2-cb06a7042b8f
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: average_speed
+
+		annotation SummarizationSetBy = User
+
+	column max_speed
+		dataType: double
+		lineageTag: 0799155d-fc79-48eb-bf8d-ac84ade06ce0
+		sourceLineageTag: 46cf2fd1-9f3d-4378-9378-636f7f6b3f78
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: max_speed
+
+		annotation SummarizationSetBy = User
+
+	column average_cadence
+		dataType: double
+		lineageTag: 76365403-3469-4af4-b89e-3b788ee8bdc3
+		sourceLineageTag: 985d0732-e5ce-40df-bb94-a6c98fb6d17c
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: average_cadence
+
+		annotation SummarizationSetBy = User
+
+	column average_heartrate
+		dataType: double
+		lineageTag: a688dff4-ef95-43be-8c54-db9ef2caa150
+		sourceLineageTag: db5acc9c-7efa-4fb8-956f-8c21256004a8
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: average_heartrate
+
+		annotation SummarizationSetBy = User
+
+	column max_heartrate
+		dataType: double
+		lineageTag: c9ff92d0-b7c9-4d91-8bee-7a4f82c05522
+		sourceLineageTag: 0be964f5-912b-4e57-bee8-8d48013c5ea3
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: max_heartrate
+
+		annotation SummarizationSetBy = User
+
+	column average_watts
+		dataType: double
+		lineageTag: f77f56fd-2177-48d3-96fa-cdcda7fed121
+		sourceLineageTag: dbdc8eed-51fe-42c1-8ba9-38533483ab80
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: average_watts
+
+		annotation SummarizationSetBy = User
+
+	column max_watts
+		dataType: double
+		lineageTag: a1ae15a1-303e-4ad5-995a-65c4801ec6d5
+		sourceLineageTag: 3f5499b5-e0a9-4c01-9bd7-3a755ee379a3
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: max_watts
+
+		annotation SummarizationSetBy = User
+
+	column weighted_average_watts
+		dataType: double
+		lineageTag: 8a9d1d4b-ea79-4fde-bc28-cb154820893e
+		sourceLineageTag: 6e0cbc17-3cae-4104-9412-833f5c203561
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: weighted_average_watts
+
+		annotation SummarizationSetBy = User
+
+	column kilojoules
+		dataType: double
+		lineageTag: 7f4674fa-0394-4626-8ad1-a271f80b006c
+		sourceLineageTag: bdf2e7c2-5fbc-4067-9098-5362a5c2f712
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: kilojoules
+
+		annotation SummarizationSetBy = User
+
+	column trainer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b3448d94-3c91-4b4c-91de-34d4f44277b5
+		sourceLineageTag: d496c5d1-7146-4b4f-9a43-b9187ef6c220
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: trainer
+
+		annotation SummarizationSetBy = User
+
+	column commute
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: acd0bc5c-ecfd-42d9-8844-e60f1a130dae
+		sourceLineageTag: 076b8722-13d0-44f7-8652-485fc49a007b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: commute
+
+		annotation SummarizationSetBy = User
+
+	column manual
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0e608764-fe67-47d9-beaa-15641e6f86a1
+		sourceLineageTag: 6906dcff-dda0-408f-8e6a-0fabd5d4221a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: manual
+
+		annotation SummarizationSetBy = User
+
+	column private
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 916f7aac-b7cf-4c2a-83d1-c27859948d86
+		sourceLineageTag: 3a785c01-c362-4849-93e7-1df71dd78aca
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: private
+
+		annotation SummarizationSetBy = User
+
+	column visibility
+		dataType: string
+		lineageTag: e1d47e15-63e6-4329-bc8a-406adbf8fce8
+		sourceLineageTag: 2dd28218-2547-498b-a183-75974eb2afef
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: visibility
+
+		annotation SummarizationSetBy = User
+
+	column flagged
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d5d394ec-774b-470b-bc34-afe93f8efddd
+		sourceLineageTag: 360f296f-e75a-4141-9867-c4d3de936f46
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: flagged
+
+		annotation SummarizationSetBy = User
+
+	column achievement_count
+		dataType: int64
+		formatString: 0
+		lineageTag: e23589f6-896f-4861-8180-9abe56684efc
+		sourceLineageTag: fc0503ae-920e-47c4-9d33-0205258dd277
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: achievement_count
+
+		annotation SummarizationSetBy = User
+
+	column kudos_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 68b66ec5-f8a8-47d1-ae94-9c7693530907
+		sourceLineageTag: b3cb8a20-2245-443d-9fbb-7da4e5807852
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: kudos_count
+
+		annotation SummarizationSetBy = User
+
+	column comment_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e6df9ed-28d3-401c-9e6c-84ccf2b03c6c
+		sourceLineageTag: 091684e5-a061-4c41-894b-bb7c05584da2
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: comment_count
+
+		annotation SummarizationSetBy = User
+
+	column athlete_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d9e3c869-7ed7-44eb-a155-b4c732d00e8e
+		sourceLineageTag: a79c578a-3211-4725-be41-e1d6232401eb
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: athlete_count
+
+		annotation SummarizationSetBy = User
+
+	column photo_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 39e26cde-dfae-4c66-86d5-acca601a0920
+		sourceLineageTag: 8c7eaf53-3d3d-4f8b-b5b3-cb833e360b46
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: photo_count
+
+		annotation SummarizationSetBy = User
+
+	column pr_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 00483eba-5959-4997-9246-ed296a32cbb9
+		sourceLineageTag: 4ad4c9e7-641f-496d-843e-50c05fe4001d
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: pr_count
+
+		annotation SummarizationSetBy = User
+
+	column total_photo_count
+		dataType: int64
+		formatString: 0
+		lineageTag: cab18d58-aa85-4b26-9cd0-91d480e27312
+		sourceLineageTag: ba4fd227-a66f-4986-8dc8-883e7e483bf6
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_photo_count
+
+		annotation SummarizationSetBy = User
+
+	column average_temp
+		dataType: double
+		lineageTag: 9cd636bf-7a00-4ba8-858d-4d8484292ef6
+		sourceLineageTag: d5e0f712-a03a-4491-b226-8e09fa4ec05b
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: average_temp
+
+		annotation SummarizationSetBy = User
+
+	column elev_high
+		dataType: double
+		lineageTag: a5bd858b-362b-499d-ac94-9929d45c82e2
+		sourceLineageTag: ea6cafef-dcf1-4612-add5-b7cd047926f2
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: elev_high
+
+		annotation SummarizationSetBy = User
+
+	column elev_low
+		dataType: double
+		lineageTag: c4de68b5-d3cb-4959-95d3-6507b3871f49
+		sourceLineageTag: f3da72fb-e976-48ad-b06c-50f169022707
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: elev_low
+
+		annotation SummarizationSetBy = User
+
+	column upload_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e5104fc-14ca-4d32-8d62-e39dd41111bf
+		sourceLineageTag: 7ac02146-89ea-40b7-97fb-a324ff60a5f5
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: upload_id
+
+		annotation SummarizationSetBy = User
+
+	column external_id
+		dataType: string
+		lineageTag: 28183b47-104a-465e-9479-c486b1122b66
+		sourceLineageTag: ee2f2c3f-d022-4d7a-828c-8865310af376
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: external_id
+
+		annotation SummarizationSetBy = User
+
+	column device_name
+		dataType: string
+		lineageTag: 20742ccd-8478-4847-92d9-c54c4ce2a153
+		sourceLineageTag: 675e16eb-f8da-498d-a5ec-e7f818d6a607
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: device_name
+
+		annotation SummarizationSetBy = User
+
+	column page
+		dataType: int64
+		formatString: 0
+		lineageTag: de416636-88b8-4e01-afc3-2aaa49454378
+		sourceLineageTag: fb0621db-0ba0-49da-9886-5fc30c8f1a25
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: page
+
+		annotation SummarizationSetBy = User
+
+	column ingested_at
+		dataType: string
+		lineageTag: b938118d-b17d-40bd-8536-1cee51396b5e
+		sourceLineageTag: 25ca6801-ad22-4f01-98de-b99c25e9b703
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: ingested_at
+
+		annotation SummarizationSetBy = User
+
+	column athlete_state
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a65069a-86da-427f-97e6-49dd69cea2e5
+		sourceLineageTag: 1725d254-729d-4f9c-846f-6fbf8eea18c3
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: athlete_state
+
+		annotation SummarizationSetBy = User
+
+	column device_watts
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2437192d-32a2-4803-a352-40705cafd5fd
+		sourceLineageTag: 873aa830-af2d-4e79-ba0b-b963479a2912
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: device_watts
+
+		annotation SummarizationSetBy = User
+
+	column has_heartrate
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3a455bd8-32c5-4625-a765-6240d81341af
+		sourceLineageTag: 63b52e04-3896-447e-a998-bb3480f8dfc2
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: has_heartrate
+
+		annotation SummarizationSetBy = User
+
+	column heartrate_opt_out
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: eae6ccfc-9d3c-469c-baa3-473a3d7fee3c
+		sourceLineageTag: 36b69929-6dae-4633-9e84-f4096e678a7d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: heartrate_opt_out
+
+		annotation SummarizationSetBy = User
+
+	column display_hide_heartrate_option
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e1b16bbe-81c7-44c6-ae24-b235d4b4a7f6
+		sourceLineageTag: ba8a8bea-bc41-403a-ad85-ec0593bfc127
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: display_hide_heartrate_option
+
+		annotation SummarizationSetBy = User
+
+	column upload_id_str
+		dataType: string
+		lineageTag: f7badd2f-09c5-4b37-92f6-aa29777590f8
+		sourceLineageTag: 7f77f775-cc9c-498d-b520-0566ef1f4085
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: upload_id_str
+
+		annotation SummarizationSetBy = User
+
+	column location_state
+		dataType: string
+		lineageTag: 779945de-e1a4-4a9d-a3f3-54f0e72c89ff
+		sourceLineageTag: c10d2ba6-46ef-4a67-9c66-e0d0b692d72f
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: location_state
+
+		annotation SummarizationSetBy = User
+
+	column map_polyline
+		dataType: string
+		lineageTag: 0b1ee699-4920-4710-be0e-d61291e2eb20
+		sourceLineageTag: f68761a6-d79a-49fd-8015-a539eac2de1c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: map_polyline
+
+		annotation SummarizationSetBy = User
+
+	column map_state
+		dataType: int64
+		formatString: 0
+		lineageTag: 06a71b7f-0926-4b61-bcf1-b14650a3c2b1
+		sourceLineageTag: a152d6b8-3270-41bb-afcd-11356842fa83
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: map_state
+
+		annotation SummarizationSetBy = User
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c207bb62-7f3d-4cf3-ac56-5cfb966a1f48
+		sourceLineageTag: 74c1e13a-0494-46df-bbb8-ed1f069addf4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 65128f07-9f13-47d0-9cfa-7ba0a555d0ab
+		sourceLineageTag: 5b89d7b9-d2ba-4d24-b342-6c8ac9e3cb23
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = User
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 9174ded4-d636-4a83-a6d4-9d2d77f54029
+		sourceLineageTag: 0ae2dd31-d797-4c86-a6d8-7ec9e44a5ae6
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = User
+
+	column city
+		dataType: string
+		lineageTag: d397db5a-4466-4ae5-966e-3fcb3c2ba404
+		sourceLineageTag: 6e1609c2-1b67-4e8e-9125-a2d0f3a3b842
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = User
+
+	column country
+		dataType: string
+		lineageTag: ef74ad20-e590-4465-9863-87a89eecd3ee
+		sourceLineageTag: ea8526cd-053e-46b4-9cd3-e84f97284ddc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = User
+
+	column DurationMovingText = ```
+			
+						VAR TotalSeconds = 'fact_strava_activities'[moving_time]
+						VAR Hours = INT(TotalSeconds / 3600)
+						VAR Minutes = INT(MOD(TotalSeconds, 3600) / 60)
+						VAR Seconds = MOD(TotalSeconds, 60)
+						RETURN
+						    FORMAT ( Hours, "00" ) & ":" & FORMAT ( Minutes, "00" ) & ":" & FORMAT ( Seconds, "00" )
+			```
+		lineageTag: c240bcbe-70a5-457e-98b7-afe03f20716c
+		summarizeBy: none
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_strava_activities = entity
+		mode: directQuery
+		source
+			entityName: fact_strava_activities
+			expressionSource: 'DirectQuery to AS - Strava_SM'
+

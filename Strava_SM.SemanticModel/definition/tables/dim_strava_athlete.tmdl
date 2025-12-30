@@ -1,0 +1,55 @@
+table dim_strava_athlete
+	lineageTag: fa222b62-14ac-4199-91c8-9429548764d3
+	sourceLineageTag: [dbo].[dim_strava_athlete]
+
+	measure 'Selected Athlete' =
+			
+			VAR Athletes = VALUES(dim_strava_athlete[athlete_name])
+			VAR CountAthletes = COUNTROWS(Athletes)
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        CountAthletes = 1 && MAX(dim_strava_athlete[athlete_name]) = "Rob", "Rob",
+			        CountAthletes = 1 && MAX(dim_strava_athlete[athlete_name]) = "Traci", "Traci",
+			        "Both"
+			    )
+		lineageTag: 8cf26dee-afbb-4a93-87d8-0db88fb9ed4b
+
+		changedProperty = Name
+
+	column athlete_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cf96eab-82fd-4661-b51e-d16ef7cf8da6
+		sourceLineageTag: athlete_id
+		summarizeBy: none
+		sourceColumn: athlete_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column athlete_state
+		dataType: int64
+		formatString: 0
+		lineageTag: 83b4f0e9-b322-4f6b-bcc2-c0c843d8fe5f
+		sourceLineageTag: athlete_state
+		summarizeBy: sum
+		sourceColumn: athlete_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column athlete_name
+		dataType: string
+		lineageTag: 8d915883-c97d-448e-89b9-d139437a083b
+		sourceLineageTag: athlete_name
+		summarizeBy: none
+		sourceColumn: athlete_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_strava_athlete = entity
+		mode: directLake
+		source
+			entityName: dim_strava_athlete
+			schemaName: dbo
+			expressionSource: 'DirectLake - Strava_Lakehouse'
+

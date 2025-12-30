@@ -1,0 +1,190 @@
+table Festive
+	lineageTag: f9717a27-0a44-4603-91f0-e5e7fba891d8
+
+	measure DaysToGo = DATEDIFF(TODAY(),DATE(YEAR(TODAY()),12,31),DAY) + 1
+		formatString: 0
+		lineageTag: 2cced65f-2386-443c-bba8-a7924b7ee2e5
+
+	measure Zero = 0
+		formatString: 0
+		lineageTag: 108c766c-bd95-447b-b6d0-d3518b5f3caa
+
+	measure Nine = 9
+		formatString: 0
+		lineageTag: 83281008-0e28-4df9-9cd3-2e0d617ce5eb
+
+	measure FiveHundred = 500
+		formatString: 0
+		lineageTag: 876b30c2-dc36-4849-8f3d-1aaafa6b3837
+
+	measure Km = ```
+			
+			CALCULATE(
+			    fact_strava_activities[total_km],
+			    KEEPFILTERS('dim_date'[is_festive500] = 1)
+			)
+			
+			```
+		lineageTag: 11217117-23f2-4c3e-aba4-dc0618dc77cb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Moving Duration' = ```
+			
+			CALCULATE(
+			    fact_strava_activities[DurationMovingHrs],
+			    KEEPFILTERS('dim_date'[is_festive500] = 1)
+			)
+			
+			```
+		lineageTag: 2c5ccabd-cbdb-4067-a15c-365dc6e49cc1
+
+	measure 'Average mph' = ```
+			
+			CALCULATE(
+			    fact_strava_activities[average_speed_mi_hr],
+			    KEEPFILTERS('dim_date'[is_festive500] = 1)
+			)
+			
+			```
+		lineageTag: c8156671-5752-4f67-b4b0-6cd7489fee62
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DayIndex1 =
+			
+			IF(
+			    'dim_date'[is_festive500] = 1,
+			    'dim_date'[day] - 23,   // Dec 24 = Day 1, Dec 31 = Day 8
+			    BLANK()
+			)
+		lineageTag: 4a101ae1-5a6a-4abe-9aee-407946eda205
+
+	measure 'Cumulative Distance' =
+			
+			CALCULATE (
+			    SUM ( 'fact_strava_activities'[distance] ),
+			    FILTER (
+			        ALL ( 'dim_date' ),
+			        'dim_date'[is_festive500] = 1 &&
+			        'dim_date'[Year] = MAX ( 'dim_date'[Year] ) &&
+			        'dim_date'[festive500_day_index] <= MAX ( 'dim_date'[festive500_day_index] )
+			    )
+			)
+		lineageTag: 949b2d55-05a6-45ab-9251-91f1c30f1521
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cumulative Miles' =
+			
+			CALCULATE (
+			    'fact_strava_activities'[total_miles] ,
+			    FILTER (
+			        ALL ( 'dim_date' ),
+			        'dim_date'[is_festive500] = 1 &&
+			        'dim_date'[Year] = MAX ( 'dim_date'[Year] ) &&
+			        'dim_date'[festive500_day_index] <= MAX ( 'dim_date'[festive500_day_index] )
+			    )
+			)
+		lineageTag: bdc03968-c89b-42bb-9297-1cca8e26f6ae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cumulative kms' =
+			
+			CALCULATE (
+			    'fact_strava_activities'[total_km] ,
+			    FILTER (
+			        ALL ( 'dim_date' ),
+			        'dim_date'[is_festive500] = 1 &&
+			        'dim_date'[Year] = MAX ( 'dim_date'[Year] ) &&
+			        'dim_date'[festive500_day_index] <= MAX ( 'dim_date'[festive500_day_index] )
+			    )
+			)
+		lineageTag: d782fcca-1cd0-4a9f-bf86-e7326ace660b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Completion %' =
+			
+			DIVIDE (
+			    [Cumulative kms],
+			    5,
+			    0
+			)
+		lineageTag: 3c74ad92-75ff-4042-8931-4982d026f923
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'km to go' = 500 - Festive[Cumulative kms]
+		lineageTag: 5c7eca35-ec6a-4462-bebf-386671916266
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Km Per Day Ridden' =
+			
+			DIVIDE (
+			    [km],
+			    MAX ( 'dim_date'[festive500_day_index] ),
+			    0
+			)
+		lineageTag: 096b9b40-e0fa-4d12-b991-9ee4f8cb02e2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Km Per Day' =
+			
+			VAR DistanceSoFar = [Cumulative kms]
+			VAR RemainingDistance = [FiveHundred] - DistanceSoFar
+			VAR DaysRemaining = 8 - MAX ( 'dim_date'[festive500_day_index] )
+			RETURN
+			DIVIDE ( RemainingDistance, DaysRemaining, 0 )
+		lineageTag: e2f95e0b-a209-488d-a99a-9df19beec404
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average kmhr' = ```
+			
+			CALCULATE(
+			    fact_strava_activities[average_speed_km_hr],
+			    KEEPFILTERS('dim_date'[is_festive500] = 1)
+			)
+			
+			```
+		lineageTag: 570dfcd8-95da-4eeb-9aa8-83a7a355b3f9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Hours At Average Speed' = Festive[km to go]/Festive[Average kmhr]
+		lineageTag: 8503ffbe-4d89-4dff-a89c-ffae932ddecb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Moving Duration Hours int' = ```
+			
+			
+			CALCULATE(
+			    Int((SUM('fact_strava_activities'[moving_time])/ 3600) * 2),
+			    KEEPFILTERS('dim_date'[is_festive500] = 1)
+			) 
+			```
+		formatString: 0
+		lineageTag: 8387e9ff-4ade-4766-95f0-82dbf68ef39c
+
+	column Column
+		formatString: 0
+		lineageTag: 1eca3391-df83-4b13-9c33-72ca763b655c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Festive = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 7a1940dabdf4469f894e2a955bc368b4
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

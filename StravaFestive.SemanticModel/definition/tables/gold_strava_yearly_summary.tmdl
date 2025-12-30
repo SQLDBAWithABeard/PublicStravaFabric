@@ -1,0 +1,145 @@
+table gold_strava_yearly_summary
+	lineageTag: 32a6abf2-064b-4dec-9a99-95f9272556db
+	sourceLineageTag: 904c45e5-3192-47cf-b112-39f7f9a26c77
+
+	column athlete_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a5f40c8-4280-4bf9-8093-608bdd24046a
+		sourceLineageTag: 67cfef49-b7d8-42d4-ae45-0226ef4ce446
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: athlete_id
+
+		annotation SummarizationSetBy = User
+
+	column athlete_name
+		dataType: string
+		lineageTag: 787019fc-1b65-487b-bb23-a2478e501a79
+		sourceLineageTag: 6b9871f6-3752-4ad7-ab4e-e6b5bbfc33f4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: athlete_name
+
+		annotation SummarizationSetBy = User
+
+	column sport_type
+		dataType: string
+		lineageTag: 9e2c8558-3395-40ca-a5aa-8871ebc2c377
+		sourceLineageTag: 2efd01ab-fcf8-497c-97ff-ee1175c78d25
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: sport_type
+
+		annotation SummarizationSetBy = User
+
+	column total_distance
+		dataType: double
+		lineageTag: 9e04cae8-1123-4787-81c9-8f3b88770bd7
+		sourceLineageTag: b097eb02-de48-4e7b-99e4-6c63cd6147f2
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_distance
+
+		annotation SummarizationSetBy = User
+
+	column total_time
+		dataType: int64
+		formatString: 0
+		lineageTag: cb57f69e-b419-481b-af0a-ffc740f89975
+		sourceLineageTag: 5cacf091-efc9-4d02-ba30-6401847aa3b5
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: total_time
+
+		annotation SummarizationSetBy = User
+
+	column avg_speed
+		dataType: double
+		lineageTag: 80e4ca9e-7a24-4fa1-82c6-88c33e855182
+		sourceLineageTag: 6b0a36dc-938e-418f-a4a1-dc5c254e5d7f
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: avg_speed
+
+		annotation SummarizationSetBy = User
+
+	column avg_hr
+		dataType: double
+		lineageTag: f8101c74-c486-4b09-92ef-63786837f785
+		sourceLineageTag: 74efb549-a1aa-46d5-abc3-2fc16cc3a662
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: avg_hr
+
+		annotation SummarizationSetBy = User
+
+	column avg_power
+		dataType: double
+		lineageTag: 7aa24fb3-e0c4-4f4a-b045-050d27dd2ab9
+		sourceLineageTag: d407902b-0c1c-483e-a32a-4635a3ba2d17
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: avg_power
+
+		annotation SummarizationSetBy = User
+
+	column indoor_sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: 7107ed60-d125-4c29-8ae0-1a3abe18751d
+		sourceLineageTag: 26bbd325-3bbe-4fa9-bf5a-372785280f4f
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: indoor_sessions
+
+		annotation SummarizationSetBy = User
+
+	column outdoor_sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: 65b024b4-dc96-4526-8dc8-682a6bc117cb
+		sourceLineageTag: 9c463600-4b7c-4cfd-ae81-8effc4822203
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: outdoor_sessions
+
+		annotation SummarizationSetBy = User
+
+	column date_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b0e5929-9885-48f0-aa10-b6efe6b5f796
+		sourceLineageTag: eaaa88ce-e634-474b-8b7e-a2e6fa9ea1ed
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: date_year
+
+		annotation SummarizationSetBy = User
+
+	column location_country
+		dataType: string
+		lineageTag: 5f4a1f6e-7dd7-458a-bd4d-44a5a8017c70
+		sourceLineageTag: dfd61672-0169-4401-97fe-9c7d212e1e28
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: location_country
+
+		annotation SummarizationSetBy = User
+
+	column location_city
+		dataType: string
+		lineageTag: 07e825b5-7d2e-43d1-8106-c522d8a8f0f8
+		sourceLineageTag: d2649271-5cab-4a50-8250-9b7526bc17bb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: location_city
+
+		annotation SummarizationSetBy = User
+
+	partition gold_strava_yearly_summary = entity
+		mode: directQuery
+		source
+			entityName: gold_strava_yearly_summary
+			expressionSource: 'DirectQuery to AS - Strava_SM'
+

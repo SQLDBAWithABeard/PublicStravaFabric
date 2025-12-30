@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Strava"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7259c380-29de-8048-495e-18f7935fcdeb"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "StravaFestive"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "725fd439-e606-80f8-4237-11bd692eb8dc"
+  }
+}

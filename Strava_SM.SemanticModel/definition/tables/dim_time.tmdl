@@ -1,0 +1,50 @@
+table dim_time
+	lineageTag: 9bc52cdf-1718-4173-b0cb-46648961e1a0
+	sourceLineageTag: [dbo].[dim_time]
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 39b0fb4c-1556-4d94-92ee-e19885a06465
+		sourceLineageTag: time_key
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 511abe39-35fd-466c-b935-74e2f8dab467
+		sourceLineageTag: hour
+		summarizeBy: none
+		sourceColumn: hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column minute
+		dataType: int64
+		formatString: 0
+		lineageTag: c9caa3d5-e284-45f2-8e66-f788079a147a
+		sourceLineageTag: minute
+		summarizeBy: none
+		sourceColumn: minute
+
+		annotation SummarizationSetBy = Automatic
+
+	column part_of_day
+		dataType: string
+		lineageTag: 24d87d36-6d3f-407e-8cf8-781bdf6e9643
+		sourceLineageTag: part_of_day
+		summarizeBy: none
+		sourceColumn: part_of_day
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_time = entity
+		mode: directLake
+		source
+			entityName: dim_time
+			schemaName: dbo
+			expressionSource: 'DirectLake - Strava_Lakehouse'
+

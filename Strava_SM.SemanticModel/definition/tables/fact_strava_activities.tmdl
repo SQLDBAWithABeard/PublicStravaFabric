@@ -1,0 +1,692 @@
+table fact_strava_activities
+	lineageTag: 49bd2c2b-6b2c-4151-a8de-c13a0cb5f018
+	sourceLineageTag: [dbo].[fact_strava_activities]
+
+	measure total_km = SUM('fact_strava_activities'[distance])/1000
+		lineageTag: a1085b31-bf34-4d0b-b6a0-73f44be4ea5d
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure total_miles =
+			
+			[total_km] * 0.62137119
+		lineageTag: bfd65e0b-edd7-487f-8533-a11ea65994fd
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure average_speed_km_hr = AVERAGE('fact_strava_activities'[average_speed]) * 3.6
+		lineageTag: b8a626ad-4e8b-40da-839b-d5642f1ed835
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure average_speed_mi_hr = fact_strava_activities[average_speed_km_hr] * 0.62137119
+		lineageTag: a4a13adc-9a50-49ba-9811-509f0edb2e52
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DurationElapsed =
+			
+			VAR TotalSeconds = SUM('fact_strava_activities'[elapsed_time])
+			VAR Days = INT(TotalSeconds / 86400)
+			VAR RemainingSecondsAfterDays = MOD(TotalSeconds, 86400)
+			VAR Hours = INT(RemainingSecondsAfterDays / 3600)
+			VAR Minutes = INT(MOD(RemainingSecondsAfterDays, 3600) / 60)
+			VAR Seconds = MOD(RemainingSecondsAfterDays, 60)
+			RETURN Days & " Days " & FORMAT(TIME(Hours, Minutes, Seconds), "hh:mm:ss")
+		lineageTag: 24385ca9-45d6-40ab-b787-cdd17319c032
+
+		changedProperty = Name
+
+	measure DurationMoving =
+			
+			VAR TotalSeconds = SUM('fact_strava_activities'[moving_time])
+			VAR Days = INT(TotalSeconds / 86400)
+			VAR RemainingSecondsAfterDays = MOD(TotalSeconds, 86400)
+			VAR Hours = INT(RemainingSecondsAfterDays / 3600)
+			VAR Minutes = INT(MOD(RemainingSecondsAfterDays, 3600) / 60)
+			VAR Seconds = MOD(RemainingSecondsAfterDays, 60)
+			RETURN Days & " Days " & FORMAT(TIME(Hours, Minutes, Seconds), "hh:mm:ss")
+		lineageTag: 3ba806df-85b0-4f76-b771-915d3f3d6d5b
+
+		changedProperty = Name
+
+	measure DurationElapsedHrs =
+			
+			VAR TotalSeconds = SUM('fact_strava_activities'[elapsed_time])
+			VAR Hours = INT(TotalSeconds / 3600)
+			VAR Minutes = INT(MOD(TotalSeconds, 3600) / 60)
+			VAR Seconds = MOD(TotalSeconds, 60)
+			RETURN
+			    FORMAT ( Hours, "00" ) & ":" & FORMAT ( Minutes, "00" ) & ":" & FORMAT ( Seconds, "00" )
+		lineageTag: 378b308e-0951-48f5-a3b1-2bf5e91cb4ab
+
+		changedProperty = Name
+
+	measure DurationMovingHrs =
+			
+			VAR TotalSeconds = SUM('fact_strava_activities'[moving_time])
+			VAR Hours = INT(TotalSeconds / 3600)
+			VAR Minutes = INT(MOD(TotalSeconds, 3600) / 60)
+			VAR Seconds = MOD(TotalSeconds, 60)
+			RETURN
+			    FORMAT ( Hours, "00" ) & ":" & FORMAT ( Minutes, "00" ) & ":" & FORMAT ( Seconds, "00" )
+		lineageTag: 373a295e-062b-4bba-936a-0c314ffc6c06
+
+		changedProperty = Name
+
+	measure 'Daily Distance' =
+			
+			SUM ( 'fact_strava_activities'[distance] )
+		lineageTag: a62ed17e-9cd0-40cf-bb50-a6cae86a4c08
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ba0ce70-a4ea-40cc-adb0-f1dc2097a796
+		sourceLineageTag: id
+		summarizeBy: sum
+		sourceColumn: id
+
+		annotation SummarizationSetBy = Automatic
+
+	column athlete_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 2476f083-57ff-4808-83ed-9fa8ac2ba999
+		sourceLineageTag: athlete_id
+		summarizeBy: none
+		sourceColumn: athlete_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column gear_id
+		dataType: string
+		lineageTag: c10fc05b-223b-47f7-b00e-fdc7b16aa425
+		sourceLineageTag: gear_id
+		summarizeBy: none
+		sourceColumn: gear_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_id
+		dataType: string
+		lineageTag: 819b6c6d-b79e-4393-9f35-bbd36ac85210
+		sourceLineageTag: map_id
+		summarizeBy: none
+		sourceColumn: map_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: dad98ab7-ff60-4007-9202-282b318e2c96
+		sourceLineageTag: name
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column distance
+		dataType: double
+		lineageTag: d41cc7b2-0354-4f99-b1dd-2f7025e6955c
+		sourceLineageTag: distance
+		summarizeBy: sum
+		sourceColumn: distance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column moving_time
+		dataType: int64
+		formatString: 0
+		lineageTag: e64e736a-6941-4ef5-abb6-173dedbe5e0c
+		sourceLineageTag: moving_time
+		summarizeBy: sum
+		sourceColumn: moving_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column elapsed_time
+		dataType: int64
+		formatString: 0
+		lineageTag: e0efcb59-8a96-4d34-b4bf-334d54d42624
+		sourceLineageTag: elapsed_time
+		summarizeBy: sum
+		sourceColumn: elapsed_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_elevation_gain
+		dataType: double
+		lineageTag: 3116441d-1afa-430b-8a60-21efe80eba05
+		sourceLineageTag: total_elevation_gain
+		summarizeBy: sum
+		sourceColumn: total_elevation_gain
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column type
+		dataType: string
+		lineageTag: 21b532d0-7ab5-44fe-ac7d-f134f0abe2cf
+		sourceLineageTag: type
+		summarizeBy: none
+		sourceColumn: type
+
+		annotation SummarizationSetBy = Automatic
+
+	column sport_type
+		dataType: string
+		lineageTag: a063ab40-1493-4a52-b3df-bf9a6c49eb3d
+		sourceLineageTag: sport_type
+		summarizeBy: none
+		sourceColumn: sport_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 09bcb900-f7da-4cda-a48d-086587092867
+		sourceLineageTag: start_date
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date_local
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b07a5301-7a40-42e1-8def-2acff86db308
+		sourceLineageTag: start_date_local
+		summarizeBy: none
+		sourceColumn: start_date_local
+
+		annotation SummarizationSetBy = Automatic
+
+	column timezone
+		dataType: string
+		lineageTag: 06b5e56f-2039-4541-934d-b691fdf1946c
+		sourceLineageTag: timezone
+		summarizeBy: none
+		sourceColumn: timezone
+
+		annotation SummarizationSetBy = Automatic
+
+	column utc_offset
+		dataType: double
+		lineageTag: a41d40ba-4ff6-4e14-be14-b453ee40bbac
+		sourceLineageTag: utc_offset
+		summarizeBy: sum
+		sourceColumn: utc_offset
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_speed
+		dataType: double
+		lineageTag: 3ff33e63-57e0-4b9c-bae2-cb06a7042b8f
+		sourceLineageTag: average_speed
+		summarizeBy: sum
+		sourceColumn: average_speed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_speed
+		dataType: double
+		lineageTag: 46cf2fd1-9f3d-4378-9378-636f7f6b3f78
+		sourceLineageTag: max_speed
+		summarizeBy: sum
+		sourceColumn: max_speed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_cadence
+		dataType: double
+		lineageTag: 985d0732-e5ce-40df-bb94-a6c98fb6d17c
+		sourceLineageTag: average_cadence
+		summarizeBy: sum
+		sourceColumn: average_cadence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_heartrate
+		dataType: double
+		lineageTag: db5acc9c-7efa-4fb8-956f-8c21256004a8
+		sourceLineageTag: average_heartrate
+		summarizeBy: sum
+		sourceColumn: average_heartrate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_heartrate
+		dataType: double
+		lineageTag: 0be964f5-912b-4e57-bee8-8d48013c5ea3
+		sourceLineageTag: max_heartrate
+		summarizeBy: sum
+		sourceColumn: max_heartrate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_watts
+		dataType: double
+		lineageTag: dbdc8eed-51fe-42c1-8ba9-38533483ab80
+		sourceLineageTag: average_watts
+		summarizeBy: sum
+		sourceColumn: average_watts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_watts
+		dataType: double
+		lineageTag: 3f5499b5-e0a9-4c01-9bd7-3a755ee379a3
+		sourceLineageTag: max_watts
+		summarizeBy: sum
+		sourceColumn: max_watts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weighted_average_watts
+		dataType: double
+		lineageTag: 6e0cbc17-3cae-4104-9412-833f5c203561
+		sourceLineageTag: weighted_average_watts
+		summarizeBy: sum
+		sourceColumn: weighted_average_watts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column kilojoules
+		dataType: double
+		lineageTag: bdf2e7c2-5fbc-4067-9098-5362a5c2f712
+		sourceLineageTag: kilojoules
+		summarizeBy: sum
+		sourceColumn: kilojoules
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column trainer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d496c5d1-7146-4b4f-9a43-b9187ef6c220
+		sourceLineageTag: trainer
+		summarizeBy: none
+		sourceColumn: trainer
+
+		annotation SummarizationSetBy = Automatic
+
+	column commute
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 076b8722-13d0-44f7-8652-485fc49a007b
+		sourceLineageTag: commute
+		summarizeBy: none
+		sourceColumn: commute
+
+		annotation SummarizationSetBy = Automatic
+
+	column manual
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6906dcff-dda0-408f-8e6a-0fabd5d4221a
+		sourceLineageTag: manual
+		summarizeBy: none
+		sourceColumn: manual
+
+		annotation SummarizationSetBy = Automatic
+
+	column private
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3a785c01-c362-4849-93e7-1df71dd78aca
+		sourceLineageTag: private
+		summarizeBy: none
+		sourceColumn: private
+
+		annotation SummarizationSetBy = Automatic
+
+	column visibility
+		dataType: string
+		lineageTag: 2dd28218-2547-498b-a183-75974eb2afef
+		sourceLineageTag: visibility
+		summarizeBy: none
+		sourceColumn: visibility
+
+		annotation SummarizationSetBy = Automatic
+
+	column flagged
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 360f296f-e75a-4141-9867-c4d3de936f46
+		sourceLineageTag: flagged
+		summarizeBy: none
+		sourceColumn: flagged
+
+		annotation SummarizationSetBy = Automatic
+
+	column achievement_count
+		dataType: int64
+		formatString: 0
+		lineageTag: fc0503ae-920e-47c4-9d33-0205258dd277
+		sourceLineageTag: achievement_count
+		summarizeBy: sum
+		sourceColumn: achievement_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column kudos_count
+		dataType: int64
+		formatString: 0
+		lineageTag: b3cb8a20-2245-443d-9fbb-7da4e5807852
+		sourceLineageTag: kudos_count
+		summarizeBy: sum
+		sourceColumn: kudos_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column comment_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 091684e5-a061-4c41-894b-bb7c05584da2
+		sourceLineageTag: comment_count
+		summarizeBy: sum
+		sourceColumn: comment_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column athlete_count
+		dataType: int64
+		formatString: 0
+		lineageTag: a79c578a-3211-4725-be41-e1d6232401eb
+		sourceLineageTag: athlete_count
+		summarizeBy: sum
+		sourceColumn: athlete_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column photo_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c7eaf53-3d3d-4f8b-b5b3-cb833e360b46
+		sourceLineageTag: photo_count
+		summarizeBy: sum
+		sourceColumn: photo_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column pr_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ad4c9e7-641f-496d-843e-50c05fe4001d
+		sourceLineageTag: pr_count
+		summarizeBy: sum
+		sourceColumn: pr_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_photo_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ba4fd227-a66f-4986-8dc8-883e7e483bf6
+		sourceLineageTag: total_photo_count
+		summarizeBy: sum
+		sourceColumn: total_photo_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_temp
+		dataType: double
+		lineageTag: d5e0f712-a03a-4491-b226-8e09fa4ec05b
+		sourceLineageTag: average_temp
+		summarizeBy: sum
+		sourceColumn: average_temp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column elev_high
+		dataType: double
+		lineageTag: ea6cafef-dcf1-4612-add5-b7cd047926f2
+		sourceLineageTag: elev_high
+		summarizeBy: sum
+		sourceColumn: elev_high
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column elev_low
+		dataType: double
+		lineageTag: f3da72fb-e976-48ad-b06c-50f169022707
+		sourceLineageTag: elev_low
+		summarizeBy: sum
+		sourceColumn: elev_low
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column upload_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ac02146-89ea-40b7-97fb-a324ff60a5f5
+		sourceLineageTag: upload_id
+		summarizeBy: sum
+		sourceColumn: upload_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column external_id
+		dataType: string
+		lineageTag: ee2f2c3f-d022-4d7a-828c-8865310af376
+		sourceLineageTag: external_id
+		summarizeBy: none
+		sourceColumn: external_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_name
+		dataType: string
+		lineageTag: 675e16eb-f8da-498d-a5ec-e7f818d6a607
+		sourceLineageTag: device_name
+		summarizeBy: none
+		sourceColumn: device_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column page
+		dataType: int64
+		formatString: 0
+		lineageTag: fb0621db-0ba0-49da-9886-5fc30c8f1a25
+		sourceLineageTag: page
+		summarizeBy: sum
+		sourceColumn: page
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingested_at
+		dataType: string
+		lineageTag: 25ca6801-ad22-4f01-98de-b99c25e9b703
+		sourceLineageTag: ingested_at
+		summarizeBy: none
+		sourceColumn: ingested_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column athlete_state
+		dataType: int64
+		formatString: 0
+		lineageTag: 1725d254-729d-4f9c-846f-6fbf8eea18c3
+		sourceLineageTag: athlete_state
+		summarizeBy: sum
+		sourceColumn: athlete_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_watts
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 873aa830-af2d-4e79-ba0b-b963479a2912
+		sourceLineageTag: device_watts
+		summarizeBy: none
+		sourceColumn: device_watts
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_heartrate
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 63b52e04-3896-447e-a998-bb3480f8dfc2
+		sourceLineageTag: has_heartrate
+		summarizeBy: none
+		sourceColumn: has_heartrate
+
+		annotation SummarizationSetBy = Automatic
+
+	column heartrate_opt_out
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 36b69929-6dae-4633-9e84-f4096e678a7d
+		sourceLineageTag: heartrate_opt_out
+		summarizeBy: none
+		sourceColumn: heartrate_opt_out
+
+		annotation SummarizationSetBy = Automatic
+
+	column display_hide_heartrate_option
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ba8a8bea-bc41-403a-ad85-ec0593bfc127
+		sourceLineageTag: display_hide_heartrate_option
+		summarizeBy: none
+		sourceColumn: display_hide_heartrate_option
+
+		annotation SummarizationSetBy = Automatic
+
+	column upload_id_str
+		dataType: string
+		lineageTag: 7f77f775-cc9c-498d-b520-0566ef1f4085
+		sourceLineageTag: upload_id_str
+		summarizeBy: none
+		sourceColumn: upload_id_str
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_state
+		dataType: string
+		lineageTag: c10d2ba6-46ef-4a67-9c66-e0d0b692d72f
+		sourceLineageTag: location_state
+		summarizeBy: none
+		sourceColumn: location_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_polyline
+		dataType: string
+		lineageTag: f68761a6-d79a-49fd-8015-a539eac2de1c
+		sourceLineageTag: map_polyline
+		summarizeBy: none
+		sourceColumn: map_polyline
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_state
+		dataType: int64
+		formatString: 0
+		lineageTag: a152d6b8-3270-41bb-afcd-11356842fa83
+		sourceLineageTag: map_state
+		summarizeBy: sum
+		sourceColumn: map_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 74c1e13a-0494-46df-bbb8-ed1f069addf4
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b89d7b9-d2ba-4d24-b342-6c8ac9e3cb23
+		sourceLineageTag: time_key
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ae2dd31-d797-4c86-a6d8-7ec9e44a5ae6
+		sourceLineageTag: location_id
+		summarizeBy: sum
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 6e1609c2-1b67-4e8e-9125-a2d0f3a3b842
+		sourceLineageTag: city
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: ea8526cd-053e-46b4-9cd3-e84f97284ddc
+		sourceLineageTag: country
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_strava_activities = entity
+		mode: directLake
+		source
+			entityName: fact_strava_activities
+			schemaName: dbo
+			expressionSource: 'DirectLake - Strava_Lakehouse'
+

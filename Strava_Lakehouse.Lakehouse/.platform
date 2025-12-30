@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "Strava_Lakehouse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4aada5f3-f90d-89fc-4454-28e4f90a9a0c"
+  }
+}

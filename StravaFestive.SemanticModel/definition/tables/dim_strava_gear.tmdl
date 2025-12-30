@@ -1,0 +1,21 @@
+table dim_strava_gear
+	lineageTag: 1c69cd95-0ac3-4502-941e-b2a1c8af89c8
+	sourceLineageTag: 31f9faab-0214-4fb7-a1f7-149de536cdd5
+
+	column gear_id
+		dataType: string
+		isNullable: false
+		lineageTag: 628e24f9-d00e-4033-8b6d-731337893158
+		sourceLineageTag: a922c5ef-62ad-469a-b6f6-8d921d8b8b25
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: gear_id
+
+		annotation SummarizationSetBy = User
+
+	partition dim_strava_gear = entity
+		mode: directQuery
+		source
+			entityName: dim_strava_gear
+			expressionSource: 'DirectQuery to AS - Strava_SM'
+

@@ -1,0 +1,48 @@
+table dim_strava_athlete
+	lineageTag: 42bdaf23-1f1a-4069-ab33-513552a7d5d9
+	sourceLineageTag: fa222b62-14ac-4199-91c8-9429548764d3
+
+	measure 'Selected Athlete' = EXTERNALMEASURE("Selected Athlete", STRING, "DirectQuery to AS - Strava_SM")
+		lineageTag: a4ae2e85-3c2f-47de-9151-e6d9a875a5c4
+		sourceLineageTag: 8cf26dee-afbb-4a93-87d8-0db88fb9ed4b
+		dataCategory: Uncategorized
+
+	column athlete_id
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: 8fbc02a6-b8f0-471c-bc53-6bb431d6fd00
+		sourceLineageTag: 2cf96eab-82fd-4661-b51e-d16ef7cf8da6
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: athlete_id
+
+		annotation SummarizationSetBy = User
+
+	column athlete_state
+		dataType: int64
+		formatString: 0
+		lineageTag: d23ccaa8-8544-4215-ae14-6cc544933de6
+		sourceLineageTag: 83b4f0e9-b322-4f6b-bcc2-c0c843d8fe5f
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: athlete_state
+
+		annotation SummarizationSetBy = User
+
+	column athlete_name
+		dataType: string
+		lineageTag: ceef3cd3-8f13-4d1d-bbf1-7c3d4acc347d
+		sourceLineageTag: 8d915883-c97d-448e-89b9-d139437a083b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: athlete_name
+
+		annotation SummarizationSetBy = User
+
+	partition dim_strava_athlete = entity
+		mode: directQuery
+		source
+			entityName: dim_strava_athlete
+			expressionSource: 'DirectQuery to AS - Strava_SM'
+

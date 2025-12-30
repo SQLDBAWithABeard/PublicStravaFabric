@@ -1,0 +1,11 @@
+expression 'DirectLake - Strava_Lakehouse' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/948d3445-54a5-4c2a-85e7-2c3d30933992/f90a9a0c-28e4-4454-89fc-f90d4aada5f3", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 6707d84f-27e0-4788-ae38-478e1c5c72ef
+
+	annotation PBI_IncludeFutureArtifacts = False
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[silver_strava_activities]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[bronze_strava_activities]"}},"objectType":"Table"}]
+

@@ -1,0 +1,61 @@
+table dim_strava_location
+	lineageTag: 258f1b49-66d4-4f3e-99cf-70d0b257e388
+	sourceLineageTag: c944aef7-6d37-4b91-95b1-5823e715d39a
+
+	column city
+		dataType: string
+		lineageTag: 8acc1c7d-ba05-4462-874f-2d8885622b74
+		sourceLineageTag: 5c79da3e-877e-41bd-82cd-508e6262834c
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = User
+
+	column state
+		dataType: string
+		lineageTag: 710eed88-08fd-4c6c-92fe-0e03b3ac5d19
+		sourceLineageTag: f83d79b7-3027-4471-ac4d-f040cfde9e43
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = User
+
+	column country
+		dataType: string
+		lineageTag: 9daa01be-a76e-433b-b407-8bed5b83979d
+		sourceLineageTag: cf55390f-d245-4d54-808d-090e4ac3a271
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = User
+
+	column timezone
+		dataType: string
+		lineageTag: 6085c778-449e-48dc-bc0b-0596bb322665
+		sourceLineageTag: 95f0e70b-a198-4e69-963d-dbe4d6d2385a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: timezone
+
+		annotation SummarizationSetBy = User
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 13e36874-647c-44cb-87c4-8b9e2c44758b
+		sourceLineageTag: 87a6ac81-7f92-4930-862e-1dc09fb98194
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = User
+
+	partition dim_strava_location = entity
+		mode: directQuery
+		source
+			entityName: dim_strava_location
+			expressionSource: 'DirectQuery to AS - Strava_SM'
+

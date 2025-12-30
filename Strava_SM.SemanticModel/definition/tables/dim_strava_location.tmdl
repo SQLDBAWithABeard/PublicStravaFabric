@@ -1,0 +1,57 @@
+table dim_strava_location
+	lineageTag: c944aef7-6d37-4b91-95b1-5823e715d39a
+	sourceLineageTag: [dbo].[dim_strava_location]
+
+	column city
+		dataType: string
+		lineageTag: 5c79da3e-877e-41bd-82cd-508e6262834c
+		sourceLineageTag: city
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: f83d79b7-3027-4471-ac4d-f040cfde9e43
+		sourceLineageTag: state
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: cf55390f-d245-4d54-808d-090e4ac3a271
+		sourceLineageTag: country
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column timezone
+		dataType: string
+		lineageTag: 95f0e70b-a198-4e69-963d-dbe4d6d2385a
+		sourceLineageTag: timezone
+		summarizeBy: none
+		sourceColumn: timezone
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 87a6ac81-7f92-4930-862e-1dc09fb98194
+		sourceLineageTag: location_id
+		summarizeBy: sum
+		sourceColumn: location_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_strava_location = entity
+		mode: directLake
+		source
+			entityName: dim_strava_location
+			schemaName: dbo
+			expressionSource: 'DirectLake - Strava_Lakehouse'
+

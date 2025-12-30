@@ -1,0 +1,11 @@
+expression 'DirectQuery to AS - Strava_SM' =
+		let
+		    Source = AnalysisServices.Database("powerbi://api.powerbi.com/v1.0/myorg/Strava", "Strava_SM"),
+		    Cubes = Table.Combine(Source[Data]),
+		    Cube = Cubes{[Id="Model", Kind="Cube"]}[Data]
+		in
+		    Cube
+	lineageTag: bb1e68cb-2933-4f6d-9791-cb8e923d6920
+
+	annotation PBI_IncludeFutureArtifacts = True
+

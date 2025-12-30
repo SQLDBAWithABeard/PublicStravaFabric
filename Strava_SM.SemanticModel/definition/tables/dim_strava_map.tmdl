@@ -1,0 +1,39 @@
+table dim_strava_map
+	lineageTag: e59bb7e4-a79d-4be2-b1c5-655f60b01787
+	sourceLineageTag: [dbo].[dim_strava_map]
+
+	column map_id
+		dataType: string
+		lineageTag: f5c7c2df-8bc1-460e-ba78-da37763e451d
+		sourceLineageTag: map_id
+		summarizeBy: none
+		sourceColumn: map_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_polyline
+		dataType: string
+		lineageTag: 5982c797-4b54-4ba7-979a-1d4dfb7d5ce8
+		sourceLineageTag: map_polyline
+		summarizeBy: none
+		sourceColumn: map_polyline
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_state
+		dataType: int64
+		formatString: 0
+		lineageTag: 2d3854ee-fa45-4b63-b06b-1c5aa89e75b9
+		sourceLineageTag: map_state
+		summarizeBy: none
+		sourceColumn: map_state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_strava_map = entity
+		mode: directLake
+		source
+			entityName: dim_strava_map
+			schemaName: dbo
+			expressionSource: 'DirectLake - Strava_Lakehouse'
+

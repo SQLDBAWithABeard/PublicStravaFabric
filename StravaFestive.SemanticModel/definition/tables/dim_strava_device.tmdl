@@ -1,0 +1,21 @@
+table dim_strava_device
+	lineageTag: b200639b-f179-42f6-bbf4-ca4f80696b14
+	sourceLineageTag: b5210f73-17c2-421f-87fd-bfa7af3673cd
+
+	column device_name
+		dataType: string
+		isNullable: false
+		lineageTag: 60f3733e-040d-42ea-bcc3-e6a5955936ec
+		sourceLineageTag: 4fb8d018-c9f2-4c89-a763-0593d4e3c987
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: device_name
+
+		annotation SummarizationSetBy = User
+
+	partition dim_strava_device = entity
+		mode: directQuery
+		source
+			entityName: dim_strava_device
+			expressionSource: 'DirectQuery to AS - Strava_SM'
+

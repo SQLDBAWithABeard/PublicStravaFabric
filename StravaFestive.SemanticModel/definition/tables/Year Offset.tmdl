@@ -1,0 +1,37 @@
+table 'Year Offset'
+	lineageTag: 265926c5-4103-4c88-8449-b8f126d1234c
+
+	column 'Year Off'
+		formatString: 0
+		lineageTag: cfaa7822-dcfb-4825-aeec-6222c38dbd3d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year Off]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(TODAY()) - 'Year Offset'[Year Off]
+		formatString: 0
+		lineageTag: 797e07d9-b74c-46e6-850a-b37ad0d01665
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Year Offset' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Year Off", INTEGER,
+				    {
+				        {0},
+				        {1},
+				        {2},
+				        {3},
+				        {4},
+				        {5}
+				    }
+				)
+
+	annotation PBI_Id = 5a2fb13bbc954da9b455b5b908bd66e7
+

@@ -1,0 +1,130 @@
+table dim_date
+	lineageTag: f3e182d0-f6c9-469d-93c0-96be6cf13d53
+	sourceLineageTag: [dbo].[dim_date]
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 081f93e3-e96d-49d8-b84f-773e7d945466
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 10dbb497-7521-4f8b-b101-a91f893776b4
+		sourceLineageTag: date
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: f2102297-9ec8-40e7-bd05-b31aab9c1ea4
+		sourceLineageTag: year
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d1652ca-cf74-4206-bce4-2e700364804b
+		sourceLineageTag: quarter
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 84aa8d59-717f-4fa2-8ab1-1a2b4c2ca0dc
+		sourceLineageTag: month
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: 138c4f1e-39b1-4803-8fbd-ba14f2729a60
+		sourceLineageTag: day
+		summarizeBy: none
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: cf6c856f-8ea8-4155-a4a1-201a58706dcc
+		sourceLineageTag: week_of_year
+		summarizeBy: none
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 115a51b3-eed6-4737-a9e8-fe13150a726d
+		sourceLineageTag: day_of_week
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 7e380e2a-9961-4bf0-b580-f75e7dd2d703
+		sourceLineageTag: day_name
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 71051fc5-6150-4c2f-9528-5b7363c46e98
+		sourceLineageTag: is_weekend
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_festive500
+		dataType: int64
+		formatString: 0
+		lineageTag: 55c2b5a1-e636-4390-9962-8615dedcdea5
+		sourceLineageTag: is_festive500
+		summarizeBy: none
+		sourceColumn: is_festive500
+
+		annotation SummarizationSetBy = Automatic
+
+	column festive500_day_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 364547c2-1194-46f5-8187-9b0cdc950f94
+		sourceLineageTag: festive500_day_index
+		summarizeBy: none
+		sourceColumn: festive500_day_index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: dbo
+			expressionSource: 'DirectLake - Strava_Lakehouse'
+

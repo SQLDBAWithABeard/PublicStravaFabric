@@ -1,0 +1,167 @@
+table dim_date
+	lineageTag: 07427e98-ae29-4bdf-be85-58361d9b0355
+	sourceLineageTag: f3e182d0-f6c9-469d-93c0-96be6cf13d53
+
+	measure 'Today Date' = ```
+			VAR DayNum = DAY( TODAY() )
+			VAR Addition = MID("thstndrdth", MIN(9,2*RIGHT( DayNum )*(MOD( DayNum -11, 100) >2) +1), 2)
+			VAR Result = FORMAT(TODAY(), "ddd dd")  & Addition & FORMAT(TODAY(), " mmm yy") 
+			RETURN Result
+			```
+		lineageTag: 03062e27-5bb0-48a0-b371-79fa96152cdd
+
+		changedProperty = Name
+
+	column date_key
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: 3b2e9832-e8f5-4e46-81ae-38e2f0bcc96b
+		sourceLineageTag: 081f93e3-e96d-49d8-b84f-773e7d945466
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column date
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 9cfc5fd0-2d47-4236-b184-a7677ddf4b15
+		sourceLineageTag: 10dbb497-7521-4f8b-b101-a91f893776b4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = User
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 23e3eff5-b9ad-4a88-91a6-dc57b90badd2
+		sourceLineageTag: f2102297-9ec8-40e7-bd05-b31aab9c1ea4
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c4cc954-840b-4094-9234-f73894e8e3d9
+		sourceLineageTag: 4d1652ca-cf74-4206-bce4-2e700364804b
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = User
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: f3bc2a1a-2397-4689-9475-92af34d3f5d7
+		sourceLineageTag: 84aa8d59-717f-4fa2-8ab1-1a2b4c2ca0dc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column day
+		dataType: int64
+		formatString: 0
+		lineageTag: 85f74dc7-9644-407b-9d69-5fa43cc5d779
+		sourceLineageTag: 138c4f1e-39b1-4803-8fbd-ba14f2729a60
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: day
+
+		annotation SummarizationSetBy = User
+
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: a190f5fc-74ff-4c0a-852c-d3c1ccf3e984
+		sourceLineageTag: cf6c856f-8ea8-4155-a4a1-201a58706dcc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = User
+
+	column day_of_week
+		dataType: int64
+		formatString: 0
+		lineageTag: 303f7ba7-4ed5-42bb-a998-f0aa670b8e6c
+		sourceLineageTag: 115a51b3-eed6-4737-a9e8-fe13150a726d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = User
+
+	column day_name
+		dataType: string
+		lineageTag: 4f4c431d-ea2b-428e-b0e2-9d37f9ade268
+		sourceLineageTag: 7e380e2a-9961-4bf0-b580-f75e7dd2d703
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = User
+
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 8401004a-d2a4-4de9-ae04-6cb02f56b811
+		sourceLineageTag: 71051fc5-6150-4c2f-9528-5b7363c46e98
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = User
+
+	column is_festive500
+		dataType: int64
+		formatString: 0
+		lineageTag: 6795e760-d556-464b-9763-bdf4cd29e2c2
+		sourceLineageTag: 55c2b5a1-e636-4390-9962-8615dedcdea5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: is_festive500
+
+		annotation SummarizationSetBy = User
+
+	column festive500_day_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e803455-4a1a-408a-ba81-cddd2dd6ba79
+		sourceLineageTag: 364547c2-1194-46f5-8187-9b0cdc950f94
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: festive500_day_index
+
+		annotation SummarizationSetBy = User
+
+	column Suffix =
+			SWITCH(
+			TRUE(),
+			dim_date[day] IN {1, 21, 31}, "st",
+			dim_date[day] IN {2, 22}, "nd",
+			dim_date[day] IN {3, 23}, "rd",
+			"th"
+			)
+		lineageTag: 8a9e9bec-8702-4d8e-babb-5f96eab20808
+		summarizeBy: none
+
+		changedProperty = Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = entity
+		mode: directQuery
+		source
+			entityName: dim_date
+			expressionSource: 'DirectQuery to AS - Strava_SM'
+

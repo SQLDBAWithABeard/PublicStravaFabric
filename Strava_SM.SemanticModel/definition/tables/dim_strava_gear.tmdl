@@ -1,0 +1,20 @@
+table dim_strava_gear
+	lineageTag: 31f9faab-0214-4fb7-a1f7-149de536cdd5
+	sourceLineageTag: [dbo].[dim_strava_gear]
+
+	column gear_id
+		dataType: string
+		lineageTag: a922c5ef-62ad-469a-b6f6-8d921d8b8b25
+		sourceLineageTag: gear_id
+		summarizeBy: none
+		sourceColumn: gear_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_strava_gear = entity
+		mode: directLake
+		source
+			entityName: dim_strava_gear
+			schemaName: dbo
+			expressionSource: 'DirectLake - Strava_Lakehouse'
+

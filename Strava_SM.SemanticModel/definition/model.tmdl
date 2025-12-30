@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DirectLake - Strava_Lakehouse"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["RemoteModeling","DirectLakeOnOneLakeCreatedInDesktop","DirectLakeOnOneLakeInWeb","WebModelingEdit"]
+
+ref table gold_strava_weekly_summary
+ref table gold_strava_monthly_summary
+ref table gold_strava_yearly_summary
+ref table dim_strava_device
+ref table dim_strava_athlete
+ref table dim_strava_map
+ref table dim_strava_gear
+ref table dim_date
+ref table dim_time
+ref table dim_strava_location
+ref table fact_strava_activities
+ref table Festive
+

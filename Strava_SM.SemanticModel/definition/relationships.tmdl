@@ -1,0 +1,42 @@
+relationship e35e6980-5cf1-b68d-5ef7-0e435b0ade04
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: fact_strava_activities.athlete_id
+	toColumn: dim_strava_athlete.athlete_id
+
+relationship 8d120d4f-0219-1f9a-e051-80002ebe6a95
+	fromColumn: fact_strava_activities.device_name
+	toColumn: dim_strava_device.device_name
+
+relationship 7eb2a63c-dd62-5a90-7003-ba8d2e5c72f1
+	fromColumn: fact_strava_activities.gear_id
+	toColumn: dim_strava_gear.gear_id
+
+relationship 2ffb30c6-dc9a-82e6-871c-4d5bd8cab685
+	fromColumn: fact_strava_activities.map_id
+	toColumn: dim_strava_map.map_id
+
+relationship 6e98c560-8f98-8ee0-e215-709267df35ee
+	fromColumn: gold_strava_monthly_summary.athlete_id
+	toColumn: dim_strava_athlete.athlete_id
+
+relationship dcbd434f-e8ff-29cc-cdb9-5b454a05e86b
+	crossFilteringBehavior: bothDirections
+	fromColumn: gold_strava_weekly_summary.athlete_id
+	toColumn: dim_strava_athlete.athlete_id
+
+relationship 30a391ae-0e1f-cca2-a30f-2b72868527b0
+	crossFilteringBehavior: bothDirections
+	fromColumn: gold_strava_yearly_summary.athlete_id
+	toColumn: dim_strava_athlete.athlete_id
+
+relationship 979f0b16-4ee2-e48c-ec71-b2d8ba4a7518
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact_strava_activities.time_key
+	toColumn: dim_time.time_key
+
+relationship 6314ab68-bffa-bc94-577f-0520415c178a
+	crossFilteringBehavior: bothDirections
+	fromColumn: fact_strava_activities.date_key
+	toColumn: dim_date.date_key
+

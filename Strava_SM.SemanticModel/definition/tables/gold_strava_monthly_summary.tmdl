@@ -1,0 +1,151 @@
+table gold_strava_monthly_summary
+	lineageTag: e576a076-8724-4d78-925f-604ffc77cafd
+	sourceLineageTag: [dbo].[gold_strava_monthly_summary]
+
+	column athlete_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c67cde50-706a-4e0e-8c44-2fcec9dac83f
+		sourceLineageTag: athlete_id
+		summarizeBy: none
+		sourceColumn: athlete_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column athlete_name
+		dataType: string
+		lineageTag: 0d804773-413d-417e-aa5e-1822ee06a8a5
+		sourceLineageTag: athlete_name
+		summarizeBy: none
+		sourceColumn: athlete_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sport_type
+		dataType: string
+		lineageTag: 65b7f0f5-2afd-4c87-b56f-a29074ce14e1
+		sourceLineageTag: sport_type
+		summarizeBy: none
+		sourceColumn: sport_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_distance
+		dataType: double
+		lineageTag: 1d3eb9a7-a30f-45bb-89fd-e307be20382c
+		sourceLineageTag: total_distance
+		summarizeBy: sum
+		sourceColumn: total_distance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_time
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fb10b8d-c40d-4fc5-b5a0-abc5c34752a6
+		sourceLineageTag: total_time
+		summarizeBy: sum
+		sourceColumn: total_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_speed
+		dataType: double
+		lineageTag: ee21623d-1f38-4409-a946-c51d36c4aa73
+		sourceLineageTag: avg_speed
+		summarizeBy: sum
+		sourceColumn: avg_speed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_hr
+		dataType: double
+		lineageTag: 260888e6-5edd-4cf4-bf51-2bb194e04c78
+		sourceLineageTag: avg_hr
+		summarizeBy: sum
+		sourceColumn: avg_hr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_power
+		dataType: double
+		lineageTag: 63959bde-5827-47d5-b794-958d0564a623
+		sourceLineageTag: avg_power
+		summarizeBy: sum
+		sourceColumn: avg_power
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column indoor_sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: e63cfea7-2f91-455e-9bac-19b32ef67a26
+		sourceLineageTag: indoor_sessions
+		summarizeBy: sum
+		sourceColumn: indoor_sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column outdoor_sessions
+		dataType: int64
+		formatString: 0
+		lineageTag: 31ac9240-0068-4890-8758-9366b67de9aa
+		sourceLineageTag: outdoor_sessions
+		summarizeBy: sum
+		sourceColumn: outdoor_sessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5dcc5eb1-2ca7-4fa1-8908-8ea68c3219aa
+		sourceLineageTag: date_year
+		summarizeBy: sum
+		sourceColumn: date_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 76dd1d2a-a457-4c5c-9b3d-6d9f502695ef
+		sourceLineageTag: date_month
+		summarizeBy: sum
+		sourceColumn: date_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_country
+		dataType: string
+		lineageTag: abb4a615-c42f-494f-9721-bdb709b528a1
+		sourceLineageTag: location_country
+		summarizeBy: none
+		sourceColumn: location_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_city
+		dataType: string
+		lineageTag: 223bd5d9-332e-4b9a-8a79-40c44b4a36c0
+		sourceLineageTag: location_city
+		summarizeBy: none
+		sourceColumn: location_city
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_strava_monthly_summary = entity
+		mode: directLake
+		source
+			entityName: gold_strava_monthly_summary
+			schemaName: dbo
+			expressionSource: 'DirectLake - Strava_Lakehouse'
+

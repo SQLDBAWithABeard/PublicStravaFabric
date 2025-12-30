@@ -1,0 +1,54 @@
+table dim_time
+	lineageTag: c5452d65-73e4-4697-b6be-a9839feedd4e
+	sourceLineageTag: 9bc52cdf-1718-4173-b0cb-46648961e1a0
+
+	column time_key
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: 826799c7-419a-44fa-9c22-c9e50af6040e
+		sourceLineageTag: 39b0fb4c-1556-4d94-92ee-e19885a06465
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = User
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: f803cf2e-cc02-4a45-856d-a88b5273fc3b
+		sourceLineageTag: 511abe39-35fd-466c-b935-74e2f8dab467
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: hour
+
+		annotation SummarizationSetBy = User
+
+	column minute
+		dataType: int64
+		formatString: 0
+		lineageTag: 327acfa0-f541-4018-ad86-28d8f95b55d5
+		sourceLineageTag: c9caa3d5-e284-45f2-8e66-f788079a147a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: minute
+
+		annotation SummarizationSetBy = User
+
+	column part_of_day
+		dataType: string
+		lineageTag: 0c2e4221-f7a0-441d-b0e2-0e17a21e8b29
+		sourceLineageTag: 24d87d36-6d3f-407e-8cf8-781bdf6e9643
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: part_of_day
+
+		annotation SummarizationSetBy = User
+
+	partition dim_time = entity
+		mode: directQuery
+		source
+			entityName: dim_time
+			expressionSource: 'DirectQuery to AS - Strava_SM'
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "GoldLayerLoad"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bffe2d31-a6b5-92b6-4bd7-6d0778c2e2db"
+  }
+}

@@ -1,0 +1,418 @@
+cultureInfo en-GB
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "fact_strava_activities.average_speed_km_hr": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_strava_activities",
+			          "ConceptualProperty": "average_speed_km_hr"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "km/hr": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_strava_activities.average_speed_mi_hr": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_strava_activities",
+			          "ConceptualProperty": "average_speed_mi_hr"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "mi/hr": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "festive.festive500_cumulative_kms": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Festive",
+			          "ConceptualProperty": "Cumulative kms"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Km Done": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "festive.festive_500_km_to_go": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Festive",
+			          "ConceptualProperty": "km to go"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Km To Go": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "festive.km_per_day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Festive",
+			          "ConceptualProperty": "Km Per Day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Req Km Per Day": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "festive.completion_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Festive",
+			          "ConceptualProperty": "Completion %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% Completed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "festive.daystogo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Festive",
+			          "ConceptualProperty": "DaysToGo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Days To Go": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "festive.inside_ride_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Festive",
+			          "ConceptualProperty": "Inside Ride %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Inside": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "festive.outside_ride_km_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Festive",
+			          "ConceptualProperty": "Outside Ride Km %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Outside": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "festive.inside_rides_kms": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Festive",
+			          "ConceptualProperty": "Inside Rides Kms"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Inside Kms": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Inside": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "festive.outside_rides_kms": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Festive",
+			          "ConceptualProperty": "Outside Rides Kms"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Outside Kms": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Outside": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "festive.cumulative_kms__n_years_ago": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Festive",
+			          "ConceptualProperty": "Cumulative KMs – N Years Ago"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Same Day": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_strava_activities.start_date_local": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_strava_activities",
+			          "ConceptualProperty": "start_date_local"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Start": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "festive.moving_duration": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Festive",
+			          "ConceptualProperty": "Moving Duration"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_strava_activities.ride_location": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_strava_activities",
+			          "ConceptualProperty": "Ride Location"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "In/Out": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_strava_activities.total_km": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_strava_activities",
+			          "ConceptualProperty": "total_km"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Km": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_strava_activities.durationmovingtext": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_strava_activities",
+			          "ConceptualProperty": "DurationMovingText"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Duration": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "festive.outside_rides_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Festive",
+			          "ConceptualProperty": "Outside Rides Count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Outside": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "festive.inside_rides_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Festive",
+			          "ConceptualProperty": "Inside Rides Count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Inside": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

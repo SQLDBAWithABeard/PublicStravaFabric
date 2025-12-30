@@ -1,0 +1,24 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/schedules/1.0.0/schema.json",
+  "schedules": [
+    {
+      "enabled": false,
+      "jobType": "Execute",
+      "configuration": {
+        "type": "Daily",
+        "startDateTime": "2025-12-19T00:00:00",
+        "endDateTime": "2026-12-19T00:00:00",
+        "localTimeZoneId": "GMT Standard Time",
+        "times": [
+          "08:10",
+          "10:10",
+          "12:10",
+          "14:10",
+          "16:10",
+          "18:10",
+          "20:10"
+        ]
+      }
+    }
+  ]
+}
