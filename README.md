@@ -48,7 +48,7 @@ curl -X POST https://www.strava.com/oauth/token \
 From the JSON response, save the `refresh_token` (and keep Client ID/Secret confidential).
 
 ## Configure Secrets in Fabric
-The notebooks expect these variables:
+The Load notebooks expect these variables:
 - `STRAVA_CLIENT_ID`
 - `STRAVA_CLIENT_SECRET`
 - `STRAVA_REFRESH_TOKEN`
@@ -56,6 +56,8 @@ The notebooks expect these variables:
 Recommended: store them as Fabric secrets and reference as environment variables for the notebook runtime.
 
 See [LoadData.Notebook/notebook-content.py](LoadData.Notebook/notebook-content.py) — it reads these via `os.getenv(...)` and calls Strava’s API to ingest activities.
+
+You will also need your Athlete ID and if need be a second Strava app for optional additional athlete ingestion in [LoadDataTraci.Notebook/notebook-content.py](LoadDataTraci.Notebook/notebook-content.py).
 
 ## Data Flow
 - Bronze: Raw Strava activity pages saved into `bronze_strava_activities`
